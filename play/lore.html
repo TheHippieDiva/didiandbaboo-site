@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncle Momo's Lhasa Lore</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4f2346;--clay:#d49066;--cream:#fbf6ee;--ink:#3a1630;--soft:#6b5763;--sky:#5ec8e5;--sun:#ffd23f;--cherry:#f2545b;--tang:#ff9f43;--leaf:#7bd389;--grape:#9b6bdf;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);font-family:Fredoka,system-ui,sans-serif;color:var(--ink);line-height:1.4;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.stripe{height:8px;background:linear-gradient(90deg,var(--cherry),var(--tang),var(--sun),var(--leaf),var(--sky),var(--grape))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--plum);color:var(--cream)}
+.logo{font-weight:700;font-size:20px;text-decoration:none;color:inherit;white-space:nowrap}.logo em{font-style:normal;color:var(--sun)}
+.back{background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:16px}
+.preview{background:var(--sun);color:var(--ink);font-weight:600;font-size:14px;text-align:center;padding:6px 16px}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(30px,5.5vw,48px);color:var(--plum);line-height:1.1;text-align:center}
+h1 em{font-style:normal;color:var(--tang)}
+.sub{text-align:center;color:var(--soft);font-size:18px;margin-top:6px}
+.stage{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:center;margin-top:22px}
+.momo{filter:drop-shadow(0 14px 14px #3a163033);transform-origin:50% 95%}
+.momo.talk{animation:nod .5s ease-in-out}
+@keyframes nod{0%,100%{transform:none}40%{transform:rotate(-2deg) translateY(-6px)}}
+.bubble{position:relative;background:#fff;border-radius:28px;padding:22px 24px 20px;box-shadow:0 7px 0 #0001,0 2px 14px #3a163014;border:5px solid var(--c,var(--sun));min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.bubble:after{content:"";position:absolute;left:-22px;top:50%;border:18px solid transparent;border-right-color:var(--c,var(--sun));border-left:0;transform:translateY(-50%)}
+.num{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--plum);margin-bottom:6px}
+.emo{font-size:46px;line-height:1;margin-bottom:6px}
+.ttl{font-size:clamp(22px,3vw,28px);color:var(--plum);margin:0 0 8px;line-height:1.15}
+.say{font-size:clamp(18px,2.3vw,22px);font-weight:500;line-height:1.45}
+.say b{color:var(--plum)}
+.ctrl{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+button{font:600 20px Fredoka,sans-serif;border:0;border-radius:999px;padding:14px 26px;min-height:56px;cursor:pointer;box-shadow:0 5px 0 #0002;color:var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
+button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+#prev{background:#fff}
+#next{background:var(--tang)}
+button[disabled]{opacity:.45;cursor:default}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:#e6d9e1;box-shadow:none}
+.dots button[aria-current="true"]{background:var(--plum);transform:scale(1.15)}
+.adult{margin-top:12px;border-top:2px dashed #e6d9e1;padding-top:8px}
+.adult summary{cursor:pointer;font-weight:600;font-size:17px;color:var(--plum);min-height:44px;display:flex;align-items:center}
+.adult p{font-size:16px;line-height:1.5;color:#4a3a44;margin-top:6px}
+.all{margin-top:34px;background:#fff;border-radius:24px;padding:18px 20px}
+.all summary{cursor:pointer;font-weight:600;font-size:19px;color:var(--plum);min-height:44px;display:flex;align-items:center}
+.all ol{padding-left:22px;margin-top:8px}
+.all li{margin:10px 0;font-size:17px}
+.grown{margin-top:18px;color:var(--soft);font-size:15px;text-align:center}
+footer{padding:20px 16px;font-size:15px;background:var(--plum);color:var(--cream);text-align:center}
+@media (max-width:760px){
+ .stage{grid-template-columns:1fr;gap:26px}
+ .momo{max-width:260px;margin:0 auto}
+ .bubble{min-height:230px}
+ .bubble:after{left:50%;top:-22px;border:18px solid transparent;border-bottom-color:var(--c,var(--sun));border-top:0;transform:translateX(-50%)}
+ .logo .full{display:none}
+}
+@media (prefers-reduced-motion:reduce){.momo.talk{animation:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav><a class="logo" href="index.html"><span class="full">DIDI &amp; BABOO'S </span><em>BEAT BOX</em></a><a class="back" href="index.html">← Back to Momo</a></nav>
+
+<main>
+ <h1>Uncle Momo's <em>Lhasa Lore</em></h1>
+ <p class="sub">Stories about my Lhasa Apso family, true ones and old legends. Little ones: tap for the next story! Grown-ups: open the history under each one.</p>
+ <div class="stage">
+  <img class="momo" id="momo" src="img/momo.png" alt="Uncle Momo, a fluffy Lhasa Apso with headphones and a clipboard" width="900" height="675">
+  <div class="bubble" id="bubble" aria-live="polite">
+   <div class="num" id="num"></div>
+   <div class="emo" id="emo" aria-hidden="true"></div>
+   <h2 class="ttl" id="ttl"></h2>
+   <p class="say" id="say"></p>
+   <details class="adult" id="adultbox"><summary>📚 For grown-ups: the history</summary><p id="adult"></p></details>
+  </div>
+ </div>
+ <div class="ctrl">
+  <button id="prev">← Back</button>
+  <button id="next">Tell me more! →</button>
+ </div>
+ <div class="dots" id="dots" aria-label="Pick a story"></div>
+
+ <details class="all">
+  <summary>Grown-ups: read all the history at once</summary>
+  <ol id="list"></ol>
+ </details>
+ <p class="grown">The true stories were checked against the American Kennel Club and other breed sources. The legends are old Tibetan tales, told as tales.</p>
+</main>
+<footer>Made by Didi &amp; Baboo. No sign-ups, nothing collected.</footer>
+<script>
+const LORE=[
+ {e:'🏔️',c:'var(--sky)',h:'Way up on the roof of the world',a:'The Lhasa Apso comes from Tibet, in the Himalayas. The AKC credits its build to high-altitude life: a compact, muscular body that conserves heat on subzero nights, a body long enough for relatively large lungs to breathe easily at altitude, and a dense, weatherproof coat. Source: AKC, <i>Lhasa Apso History: Tibetan Watchdogs</i>.',t:'A long, long time ago, my great-great-great (lots of greats!) grandparents lived way up in <b>Tibet</b>, in the snowy <b>Himalaya mountains</b>. It\'s so high, people call it "the roof of the world." The air is thin up there, but we have long bodies with room for <b>big lungs</b>, so we could breathe just fine. And this fluffy coat? It kept us <b>toasty on freezing nights</b>.'},
+ {e:'🏯',c:'var(--sun)',h:'The little lookout',a:'For about a thousand years Lhasas served as sentinels in palaces and Buddhist monasteries. They worked indoors, sounding the alarm, while Tibetan Mastiffs met the threat outside. The AKC calls them, pound for pound, "the best little watchdogs in the business," with an uncanny knack for telling friend from foe. Source: AKC breed history.',t:'For about <b>a thousand years</b>, my family had a very important job. We lived inside <b>palaces and monasteries</b> and kept watch. If a stranger came near, we barked, "Someone\'s coming!" Then our big friends, the <b>Tibetan Mastiffs</b>, guarded the door outside. And here\'s my secret: I can always tell a <b>friend</b> from a stranger. You\'re a friend!'},
+ {e:'🪽',c:'var(--grape)',l:1,h:'Sako and the baby who couldn\'t fly',a:'A Tibetan myth retold by the AKC: the winged animal goddess Sako bore two young each year, one winged and one not. The wingless one, a Lhasa, fell from her mountaintop nest, until she carried it down on her back. (In the original tale the falls are fatal; we soften it for little ones.) Source: AKC breed history.',t:'People in Tibet tell a story about <b>Sako</b>, a goddess with great big wings who lived on top of a mountain. Every year she had two babies. One had wings... and one didn\'t. The baby with no wings was a little <b>Lhasa</b>! So Sako lifted her fluffy baby onto her back and flew it <b>gently down the mountain</b>. And that, the story says, is how the very first Lhasa came to Tibet.'},
+ {e:'🕯️',c:'var(--sky)',l:1,h:'A cozy place to wait',a:'Tibetan belief held that when a lama died, a Lhasa Apso could give his soul a temporary home while it awaited rebirth in a new human body. Canine historian Desmond Morris adds that when an Apso died, a small child might be identified as its human reincarnation. Source: AKC breed history, quoting Desmond Morris.',t:'Here\'s another old story. In Tibet, wise teachers called <b>lamas</b> were loved very much. People believed that when a lama\'s life ended, his spirit could rest inside a little Lhasa, like a <b>cozy waiting room</b>, until it was time to be born again as a brand new baby. That\'s how special people thought we were!'},
+ {e:'🦁',c:'var(--cherry)',h:'The bearded lion dog',a:'The Tibetan name Abso Seng Kye is usually given as "Bark Lion Sentinel Dog"; the American Lhasa Apso Club gives "Bearded Lion Dog." The breed is associated with the Snow Lion, a protector figure on Tibet\'s flag. Sources: AKC, <i>8 Facts About the Lhasa Apso</i>; American Lhasa Apso Club.',t:'Do I look like a lion to you? Rrrroar! Our Tibetan name is <b>Abso Seng Kye</b>. Some say it means "Bark Lion Sentinel Dog." Others say "Bearded Lion Dog." In old Tibetan stories, the <b>Snow Lion</b> is a brave guardian, and it\'s even on Tibet\'s flag. So I\'m a little lion with a very big bark!'},
+ {e:'🎁',c:'var(--tang)',h:'Never sold, only given',a:'Lhasas were traditionally given, not sold, often in pairs, by Dalai Lamas to honored guests and Chinese emperors as tokens of good fortune. The first Lhasas in the U.S. were a pair from the 13th Dalai Lama to C. Suydam Cutting (1933). The AKC recognized the breed in 1935; it has been in the Non-Sporting Group since 1959. Sources: AKC; Britannica.',t:'Long ago, Lhasas were <b>never sold</b>. We were only given as <b>gifts</b>, to friends and important guests. In 1933, a leader in Tibet called the <b>13th Dalai Lama</b> sent a pair of Lhasas all the way to America as a present. Their names were <b>Taikoo and Dinkai</b>. Two years later, in 1935, America\'s big dog club, the AKC, welcomed us in!'},
+ {e:'😄',c:'var(--sun)',h:'Smart, brave and a little bit silly',a:'The AKC describes the breed as smart, confident and complex: family comedians who can be regally aloof with strangers. Owners often describe a strong bond with one person and a cat-like independence. AKC stats: 10–11 in., 12–18 lb, 12–15 years, very low shedding. Source: AKC breed page.',t:'Lhasas are <b>smart</b> and <b>brave</b>... and we love being a little bit <b>silly</b>. We like to pick one special person to be our best friend. We can be a tiny bit stubborn, like a cat! But to the people we love, we are the <b>cuddliest lap-warmers</b> in the whole wide world.'}
+];
+const $=id=>document.getElementById(id);let i=0;
+const dots=$('dots');
+LORE.forEach((f,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Story '+(k+1));b.onclick=()=>show(k);dots.appendChild(b);
+ const li=document.createElement('li');li.innerHTML='<b>'+f.h+(f.l?' (a legend)':'')+'.</b> '+f.a;$('list').appendChild(li)});
+function show(k){i=k;const f=LORE[k];
+ $('bubble').style.setProperty('--c',f.c);
+ $('num').textContent=(f.l?'A legend · ':'')+'Story '+(k+1)+' of '+LORE.length;
+ $('ttl').textContent=f.h;
+ $('emo').textContent=f.e;$('say').innerHTML=f.t;$('adult').innerHTML=f.a;
+ $('prev').disabled=k===0;
+ $('next').textContent=k===LORE.length-1?'Start again ↺':'Tell me more! →';
+ [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===k));
+ const m=$('momo');m.classList.remove('talk');void m.offsetWidth;m.classList.add('talk');}
+$('prev').onclick=()=>i>0&&show(i-1);
+$('next').onclick=()=>show(i===LORE.length-1?0:i+1);
+show(0);
+</script>
+<!--
+SOURCES (checked 21 Nov 2026; v2 = stories in Momo's voice, Dawn 21 Nov):
+v2 adds: long body + big lungs for altitude, coat warmth (AKC Lhasa Apso History: Tibetan Watchdogs); Sako legend + lama-soul belief (AKC article, Dawn screenshot; Desmond Morris quoted there); friend-from-foe + Mastiff team (AKC "What Were Lhasas Bred to Do?"); never sold, only gifted (AKC 8 Facts; Britannica); temperament "smart, confident", "family comedians", picks a person/independent (AKC breed page + breed summaries).
+1 Tibet, Himalayas, "roof of the world":
+  AKC, 8 Facts About the Lhasa Apso: https://www.akc.org/expert-advice/lifestyle/8-facts-about-the-lhasa-apso/
+  AKC, Lhasa Apso History: Tibetan Watchdogs: https://www.akc.org/expert-advice/dog-breeds/lhasa-apso-history-tibetan-watchdogs/
+2 Thousand-year-old breed, sentinels at palaces and monasteries:
+  AKC breed page: https://www.akc.org/dog-breeds/lhasa-apso/
+  AKC, Getting to Know the Lhasa Apso: https://www.akc.org/akc-dog-lovers/getting-to-know-the-lhasa-apso/
+  VCA Hospitals breed page (monastery lookouts): https://vcahospitals.com/know-your-pet/dog-breeds/lhasa-apso
+3 Guarded dwellings from inside, Mastiffs outside:
+  AKC 8 Facts (above); AKC Tibetan Watchdogs (above)
+4 Dense weatherproof coat: warmth on snowcapped mountaintops, sun shield in valleys:
+  AKC Tibetan Watchdogs (above); AKC Getting to Know (above)
+5 Abso Seng Kye = "Bark Lion Sentinel Dog" / Apso Seng Kyi = "Bearded Lion Dog":
+  AKC 8 Facts (above); VCA (above); American Lhasa Apso Club: https://lhasaapso.org/
+6 Mythical Snow Lion, guardian of Tibet; national symbol on Tibet's flag:
+  AKC 8 Facts (above); AKC Tibetan Watchdogs (above)
+7 First US Lhasas = gifts from the 13th Dalai Lama; pair named Taikoo and Dinkai:
+  AKC 8 Facts (above); AKC Tibetan Watchdogs (above)
+8 AKC recognized 1935; Non-Sporting Group since 1959:
+  AKC 8 Facts (above); VCA (above)
+-->
+</body>
+</html>

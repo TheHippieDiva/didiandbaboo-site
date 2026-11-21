@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tap the Beat with Momo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4f2346;--clay:#d49066;--cream:#fbf6ee;--ink:#3a1630;--soft:#6b5763;--sky:#5ec8e5;--sun:#ffd23f;--cherry:#f2545b;--tang:#ff9f43;--leaf:#7bd389;--grape:#9b6bdf;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);font-family:Fredoka,system-ui,sans-serif;color:var(--ink);line-height:1.4;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.stripe{height:8px;background:linear-gradient(90deg,var(--cherry),var(--tang),var(--sun),var(--leaf),var(--sky),var(--grape))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--plum);color:var(--cream)}
+.logo{font-weight:700;font-size:20px;text-decoration:none;color:inherit;white-space:nowrap}.logo em{font-style:normal;color:var(--sun)}
+.back{background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:16px}
+.preview{background:var(--sun);color:var(--ink);font-weight:600;font-size:14px;text-align:center;padding:6px 16px}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);color:var(--plum);line-height:1.1;text-align:center}
+h1 em{font-style:normal;color:var(--tang)}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:16px}
+.momo-wrap{position:relative}
+.momo{transform-origin:50% 100%;filter:drop-shadow(0 14px 12px #3a163033)}
+.momo.bop{animation:bop .28s ease-out}
+@keyframes bop{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-14px) scale(.98,1.03)}70%{transform:translateY(2px) scale(1.03,.97)}100%{transform:none}}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:12px 18px;font-size:clamp(19px,2.8vw,24px);font-weight:600;text-align:center;box-shadow:0 5px 0 #0001,0 2px 12px #3a163014;min-height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+.lights{display:flex;justify-content:center;gap:14px;margin:14px 0}
+.lights i{width:30px;height:30px;border-radius:50%;background:#e6d9e1;transition:transform .08s,background .08s}
+.lights i.on{transform:scale(1.35);background:var(--tang)}
+.lights i:first-child.on{background:var(--cherry)}
+.pad{display:block;width:min(100%,360px);aspect-ratio:1;margin:0 auto;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 45%,#fff 0 46%,#f3e6ee 47% 52%,var(--cherry) 53% 100%);box-shadow:inset 0 -10px 0 #0002,0 10px 0 #a8323a,0 14px 22px #3a163033;font:700 clamp(24px,5vw,34px) Fredoka,sans-serif;color:var(--plum);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .05s,box-shadow .05s}
+.pad.hit{transform:translateY(7px) scale(.98);box-shadow:inset 0 -4px 0 #0002,0 3px 0 #a8323a,0 6px 12px #3a163033}
+.pad.good{background:radial-gradient(circle at 50% 45%,#fffbe0 0 46%,#ffe98a 47% 52%,var(--sun) 53% 100%)}
+.pad:focus-visible{outline:5px solid var(--plum);outline-offset:6px}
+.pad small{display:block;font-size:.5em;font-weight:500;color:var(--soft)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.row button{font:600 17px Fredoka,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:50px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 #0002;touch-action:manipulation}
+.row button[aria-pressed="true"]{background:var(--plum);color:var(--cream)}
+.row button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+#stop{background:var(--sky)}
+.stars{text-align:center;font-size:28px;min-height:40px;margin-top:10px;letter-spacing:4px}
+.tip{text-align:center;color:var(--soft);font-size:16px;margin-top:10px}
+footer{padding:20px 16px;font-size:15px;background:var(--plum);color:var(--cream);text-align:center}
+@media (max-width:760px){.play{grid-template-columns:1fr}.momo-wrap{max-width:240px;margin:0 auto}.logo .full{display:none}.pad{width:min(100%,300px)}}
+@media (prefers-reduced-motion:reduce){.momo.bop{animation:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav><a class="logo" href="index.html"><span class="full">DIDI &amp; BABOO'S </span><em>BEAT BOX</em></a><a class="back" href="index.html">← Back to Momo</a></nav>
+
+<main>
+ <h1>Tap the Beat <em>with Momo</em></h1>
+ <div class="play">
+  <div class="momo-wrap">
+   <div class="bubble" id="say" aria-live="polite">Tap the big drum to start!</div>
+   <img class="momo" id="momo" src="img/momo.png" alt="Uncle Momo, bouncing to the beat" width="900" height="675">
+  </div>
+  <div>
+   <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <button class="pad" id="pad" aria-label="Drum. Tap along with the beat">BOOM!<small>tap here</small></button>
+   <div class="stars" id="stars" aria-label="Beat stars"></div>
+   <div class="row" role="group" aria-label="How fast">
+    <button data-bpm="70">🐢 Slow</button><button data-bpm="90" aria-pressed="true">🐶 Medium</button><button data-bpm="112">🐇 Fast</button><button id="stop">▶ Start</button>
+   </div>
+   <p class="tip">Listen for the "tock" and tap with it. Keys work too: space bar.</p>
+  </div>
+ </div>
+</main>
+<footer>Made by Didi &amp; Baboo. No sign-ups, nothing collected.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let ac=null,bpm=90,running=false,nextT=0,beatN=0,timer=null,beats=[],streak=0,lastSay=0;
+const GOOD=['On the beat!','Yes! Right on it!','Woof! That\'s the beat!','You\'ve got rhythm!','Perfect timing!','Keep it going!'];
+const CLOSE=['So close! Listen... boom, boom.','Nearly! Tap with the tock.','Good try! Feel the beat.'];
+function ctx(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tick(t,accent){const a=ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=accent?880:660;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(accent?.35:.22,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1);
+ // soft wood "tock" body
+ const o2=a.createOscillator(),g2=a.createGain();o2.type='triangle';o2.frequency.setValueAtTime(accent?220:180,t);o2.frequency.exponentialRampToValueAtTime(90,t+.08);g2.gain.setValueAtTime(accent?.4:.25,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.12);o2.connect(g2).connect(a.destination);o2.start(t);o2.stop(t+.13)}
+function drum(){const a=ctx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+.22);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.32)}
+function schedule(){const spb=60/bpm;while(nextT<ac.currentTime+.12){tick(nextT,beatN%4===0);beats.push({t:nextT,n:beatN%4});if(beats.length>16)beats.shift();nextT+=spb;beatN++}}
+function start(){ctx();running=true;beatN=0;nextT=ac.currentTime+.25;beats=[];timer=setInterval(schedule,25);schedule();requestAnimationFrame(draw);say('Here comes the beat... tap along!');$('stop').textContent='⏸ Stop'}
+function stop(){running=false;clearInterval(timer);[...$('lights').children].forEach(l=>l.classList.remove('on'));say('Taking a little rest. Tap the drum to start again!');$('stop').textContent='▶ Start'}
+let lastShown=-1;
+function draw(){if(!running)return;const now=ac.currentTime;
+ for(const b of beats){if(b.t<=now&&b.t>lastShown){lastShown=b.t;const L=[...$('lights').children];L.forEach((l,i)=>l.classList.toggle('on',i===b.n));const m=$('momo');m.classList.remove('bop');void m.offsetWidth;m.classList.add('bop')}}
+ requestAnimationFrame(draw)}
+function say(t){$('say').textContent=t}
+/* how far is time t from the nearest beat (seconds) */
+function offset(t){const spb=60/bpm;let best=1e9;for(const b of beats){const d=t-b.t;if(Math.abs(d)<Math.abs(best))best=d}
+ const nb=nextT; if(Math.abs(t-nb)<Math.abs(best))best=t-nb; return Math.abs(best)>spb?spb:best}
+function hit(){
+ drum();const p=$('pad');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),110);
+ if(!running){start();return}
+ const off=offset(ac.currentTime),win=Math.min(.11,60/bpm*.16);
+ const now=performance.now();
+ if(Math.abs(off)<=win){streak++;p.classList.add('good');setTimeout(()=>p.classList.remove('good'),180);
+  $('stars').textContent='⭐'.repeat(Math.min(streak,8));
+  if(now-lastSay>900){say(streak>=8?'Superstar drummer! 🌟':GOOD[Math.floor(Math.random()*GOOD.length)]);lastSay=now}}
+ else{if(streak>0&&now-lastSay>700){say(CLOSE[Math.floor(Math.random()*CLOSE.length)]);lastSay=now}streak=0;$('stars').textContent=''}
+}
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();hit()});
+$('pad').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hit()}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&document.activeElement!==$('pad')&&!e.repeat){e.preventDefault();hit()}});
+document.querySelectorAll('[data-bpm]').forEach(b=>b.onclick=()=>{bpm=+b.dataset.bpm;document.querySelectorAll('[data-bpm]').forEach(x=>x.setAttribute('aria-pressed',x===b));streak=0;$('stars').textContent='';say(b.textContent.slice(2)+' beat! Tap along.');if(!running)start()});
+$('stop').onclick=()=>running?stop():start();
+window.__beat={offset:t=>offset(t),get beats(){return beats},get running(){return running},get ac(){return ac},hit};
+</script>
+</body>
+</html>

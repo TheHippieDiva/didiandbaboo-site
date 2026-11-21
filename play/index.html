@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play with Uncle Momo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4f2346;--clay:#d49066;--cream:#fbf6ee;--ink:#3a1630;--soft:#6b5763;--sky:#5ec8e5;--sun:#ffd23f;--cherry:#f2545b;--tang:#ff9f43;--leaf:#7bd389;--grape:#9b6bdf;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);font-family:Fredoka,system-ui,sans-serif;color:var(--ink);line-height:1.4;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.stripe{height:8px;background:linear-gradient(90deg,var(--cherry),var(--tang),var(--sun),var(--leaf),var(--sky),var(--grape))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--plum);color:var(--cream)}
+.logo{font-weight:700;font-size:20px;text-decoration:none;color:inherit;white-space:nowrap}.logo em{font-style:normal;color:var(--sun)}
+.preview{background:var(--sun);color:var(--ink);font-weight:600;font-size:14px;text-align:center;padding:6px 16px}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+.hello{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center}
+.hello img{filter:drop-shadow(0 14px 14px #3a163033)}
+.bubble{position:relative;background:#fff;border-radius:26px;padding:20px 22px;font-size:clamp(20px,3vw,26px);font-weight:500;box-shadow:0 6px 0 #0001,0 2px 14px #3a163014}
+.bubble:after{content:"";position:absolute;left:-14px;top:50%;border:14px solid transparent;border-right-color:#fff;border-left:0;transform:translateY(-50%)}
+.bubble b{color:var(--plum)}
+h1{font-size:clamp(32px,6vw,52px);color:var(--plum);line-height:1.1;margin-bottom:8px}
+h1 em{font-style:normal;color:var(--tang)}
+.shelves{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:18px;margin-top:30px}
+.shelf .grid{grid-template-columns:1fr}.shelf.two .grid{grid-template-columns:1fr 1fr}
+.shelf h2{font-size:clamp(24px,3.6vw,30px);color:var(--plum);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.tile.soon{opacity:.85;border-style:dashed}
+.t5{--c:var(--leaf)}
+.grown{margin-top:34px;background:#fff;border-radius:20px;padding:16px 20px;color:var(--soft);font-size:16px}
+.grown b{color:var(--plum)}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:26px;padding:22px 14px 20px;box-shadow:0 7px 0 #0002;border-top:10px solid var(--c);transition:transform .12s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px)}
+.tile:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+.tile .ico{font-size:52px;line-height:1;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--c)}
+.tile b{font-size:22px;color:var(--plum)}
+.tile span{color:var(--soft);font-size:16px}
+.t1{--c:var(--sun)}.t2{--c:var(--sky)}.t3{--c:var(--tang)}.t4{--c:#f6b6e8}
+footer{padding:20px 16px;font-size:15px;background:var(--plum);color:var(--cream);text-align:center}
+@media (min-width:761px) and (max-width:980px){.shelves{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.hello{grid-template-columns:1fr}.bubble:after{left:50%;top:-14px;border:14px solid transparent;border-bottom-color:#fff;border-top:0;transform:translateX(-50%)}.shelves{grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:20px}.shelf.two{grid-column:1/-1;order:2}.shelf:nth-child(3){order:3;grid-column:1/-1}.shelf:nth-child(4){order:1}.shelf .grid,.shelf.two .grid{gap:14px}.shelf{margin-top:14px}.tile .ico{width:72px;height:72px;font-size:42px}.tile b{font-size:19px}.hello img{max-width:320px;margin:0 auto}}
+.back{background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:16px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav><a class="logo" href="../">DIDI &amp; BABOO'S <em>BEAT BOX</em></a><a class="back" href="../">← Home</a></nav>
+
+<main>
+ <div class="hello">
+  <img src="img/momo.png" alt="Uncle Momo, a fluffy cream and white dog with headphones and a clipboard" width="900" height="675">
+  <div>
+   <h1>Play with <em>Uncle Momo</em></h1>
+   <div class="bubble">Hi, friend! I'm <b>Uncle Momo</b>. I keep the beat and I know lots about dogs like me. <b>Pick something to do!</b></div>
+  </div>
+ </div>
+ <div class="shelves">
+ <section class="shelf"><h2><span aria-hidden="true">📖</span> Lore</h2>
+  <div class="grid">
+   <a class="tile t1" href="lore.html"><span class="ico" aria-hidden="true">🏔️</span><b>Lhasa Lore</b><span>True stories about my dog family</span></a>
+  </div></section>
+ <section class="shelf two"><h2><span aria-hidden="true">🎲</span> Games</h2>
+  <div class="grid">
+   <a class="tile t2" href="memory.html"><span class="ico" aria-hidden="true">🃏</span><b>Memory Match</b><span>Find the pairs</span></a>
+   <a class="tile t3" href="beat.html"><span class="ico" aria-hidden="true">🥁</span><b>Tap the Beat</b><span>Drum along with me</span></a>
+  </div></section>
+ <section class="shelf"><h2><span aria-hidden="true">🎵</span> Songs</h2>
+  <div class="grid">
+   <div class="tile t5 soon"><span class="ico" aria-hidden="true">🎶</span><b>Songs by the grandbabies</b><span>Coming soon!</span></div>
+  </div></section>
+ <section class="shelf"><h2><span aria-hidden="true">🖍️</span> Colouring</h2>
+  <div class="grid">
+   <a class="tile t4" href="colouring.html"><span class="ico" aria-hidden="true">🎨</span><b>Colour Me In</b><span>Tap to colour, or print</span></a>
+  </div></section>
+ </div>
+ <div class="grown"><b>For grown-ups:</b> this corner is made for grandparents and little ones to play side by side. Read Momo's stories out loud, take turns in Memory Match, drum together, colour a picture to put on the fridge. It's free, with no ads, no sign-ups, no shop links and nothing collected. Sound starts only when someone taps.</div>
+</main>
+<footer>Made by Didi &amp; Baboo. No sign-ups, nothing collected.</footer>
+</body>
+</html>

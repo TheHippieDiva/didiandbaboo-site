@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momo's Memory Match</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4f2346;--clay:#d49066;--cream:#fbf6ee;--ink:#3a1630;--soft:#6b5763;--sky:#5ec8e5;--sun:#ffd23f;--cherry:#f2545b;--tang:#ff9f43;--leaf:#7bd389;--grape:#9b6bdf;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);font-family:Fredoka,system-ui,sans-serif;color:var(--ink);line-height:1.4;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.stripe{height:8px;background:linear-gradient(90deg,var(--cherry),var(--tang),var(--sun),var(--leaf),var(--sky),var(--grape))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--plum);color:var(--cream)}
+.logo{font-weight:700;font-size:20px;text-decoration:none;color:inherit;white-space:nowrap}.logo em{font-style:normal;color:var(--sun)}
+.back{background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:16px}
+.preview{background:var(--sun);color:var(--ink);font-weight:600;font-size:14px;text-align:center;padding:6px 16px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.host{display:flex;align-items:center;gap:12px}
+.host img{width:120px;flex:none;filter:drop-shadow(0 8px 8px #3a163033)}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:12px 16px;font-size:clamp(17px,2.6vw,21px);font-weight:500;box-shadow:0 5px 0 #0001,0 2px 12px #3a163014;flex:1}
+.bubble:after{content:"";position:absolute;left:-12px;top:50%;border:12px solid transparent;border-right-color:#fff;border-left:0;transform:translateY(-50%)}
+h1{font-size:clamp(28px,5vw,42px);color:var(--plum);line-height:1.1;margin-bottom:6px}
+h1 em{font-style:normal;color:var(--tang)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.lv{display:flex;gap:8px}
+.lv button,.again{font:600 17px Fredoka,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:48px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 #0002;touch-action:manipulation}
+.lv button[aria-pressed="true"]{background:var(--plum);color:var(--cream)}
+.lv button:focus-visible,.again:focus-visible,.card:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+.moves{font-weight:600;color:var(--soft);font-size:17px}
+.board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:clamp(8px,2vw,14px)}
+.card{aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:700px;touch-action:manipulation}
+.inner{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.card.up .inner,.card.done .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 5px 0 #0002}
+.back-f{background:var(--grape);background-image:radial-gradient(circle at 30% 30%,#ffffff33 0 14%,transparent 15%),radial-gradient(circle at 72% 68%,#ffffff26 0 12%,transparent 13%);color:#fff;font-size:clamp(28px,7vw,44px)}
+.front{background:#fff;transform:rotateY(180deg);font-size:clamp(36px,9vw,64px);border:5px solid var(--c)}
+.front img{width:92%;height:auto}
+.card.done .front{box-shadow:0 0 0 4px var(--sun),0 5px 0 #0002}
+.card.done .front:after{content:"★";position:absolute;top:4px;right:8px;font-size:20px;color:var(--tang)}
+.card.nope .inner{animation:wob .35s}
+@keyframes wob{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.win{position:fixed;inset:0;background:#3a1630cc;display:none;place-items:center;padding:16px;z-index:9}
+.win.show{display:grid}
+.win .box{background:var(--cream);border-radius:30px;padding:22px 20px 26px;max-width:420px;width:100%;text-align:center;border-top:12px solid var(--sun);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.win img{width:220px;margin:0 auto;animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-10px) rotate(2deg)}}
+.win h2{font-size:34px;color:var(--plum)}
+.win p{font-size:19px;margin:6px 0 16px}
+.again{background:var(--tang);font-size:21px;padding:14px 28px;min-height:56px}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+footer{padding:20px 16px;font-size:15px;background:var(--plum);color:var(--cream);text-align:center}
+@media (max-width:520px){.host img{width:92px}.logo .full{display:none}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.win img,.confetti{animation:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav><a class="logo" href="index.html"><span class="full">DIDI &amp; BABOO'S </span><em>BEAT BOX</em></a><a class="back" href="index.html">← Back to Momo</a></nav>
+
+<main>
+ <h1>Momo's <em>Memory Match</em></h1>
+ <div class="host">
+  <img src="img/momo.png" alt="Uncle Momo" width="900" height="675">
+  <div class="bubble" id="say" aria-live="polite">Tap two cards. Can you find the pairs?</div>
+ </div>
+ <div class="bar">
+  <div class="lv" role="group" aria-label="How many cards">
+   <button data-n="4">Little (8)</button><button data-n="6" aria-pressed="true">Medium (12)</button><button data-n="8">Big (16)</button>
+  </div>
+  <div class="moves" id="moves">Tries: 0</div>
+ </div>
+ <div class="board" id="board"></div>
+</main>
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wint">
+ <div class="box">
+  <img src="img/momo.png" alt="Uncle Momo, happy" width="900" height="675">
+  <h2 id="wint">You did it!</h2>
+  <p id="winp">You found every pair. What a memory!</p>
+  <button class="again" id="again">Play again ↺</button>
+ </div>
+</div>
+<footer>Made by Didi &amp; Baboo. No sign-ups, nothing collected.</footer>
+<script>
+const SET=[
+ {k:'momo',img:'img/momo.png',name:'Uncle Momo',c:'var(--sun)'},
+ {k:'pup',e:'🐶',name:'puppy',c:'var(--sky)'},
+ {k:'bone',e:'🦴',name:'bone',c:'var(--tang)'},
+ {k:'phones',e:'🎧',name:'headphones',c:'var(--grape)'},
+ {k:'drum',e:'🥁',name:'drum',c:'var(--cherry)'},
+ {k:'paw',e:'🐾',name:'paw prints',c:'#f6b6e8'},
+ {k:'note',e:'🎵',name:'music note',c:'var(--leaf)'},
+ {k:'ball',e:'🎾',name:'ball',c:'var(--clay)'}
+];
+const CHEER=['Yes! A pair!','Woof! You found it!','Great remembering!','Paws up! A match!','That\'s a pair!'];
+const TRY=['Not a pair. Try again!','Hmm, keep looking!','Almost! You\'ve got this.'];
+const $=id=>document.getElementById(id);
+let n=6,first=null,lock=false,tries=0,found=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(){
+ const pick=SET.slice(0,n);const deck=shuffle([...pick,...pick]);
+ const b=$('board');b.innerHTML='';b.style.setProperty('--cols',n===8?4:(n===4?4:4));
+ first=null;lock=false;tries=0;found=0;$('moves').textContent='Tries: 0';say('Tap two cards. Can you find the pairs?');
+ deck.forEach((d,i)=>{const c=document.createElement('button');c.className='card';c.dataset.k=d.k;c.setAttribute('aria-label','Card '+(i+1)+', face down');
+  c.innerHTML='<div class="inner"><div class="face back-f" aria-hidden="true">🐾</div><div class="face front" style="--c:'+d.c+'" aria-hidden="true">'+(d.img?'<img src="'+d.img+'" alt="">':d.e)+'</div></div>';
+  c.dataset.name=d.name;c.onclick=()=>flip(c);b.appendChild(c)});
+}
+function say(t){$('say').textContent=t}
+function flip(c){
+ if(lock||c.classList.contains('up')||c.classList.contains('done'))return;
+ c.classList.add('up');c.setAttribute('aria-label',c.dataset.name);
+ if(!first){first=c;return}
+ tries++;$('moves').textContent='Tries: '+tries;
+ if(first.dataset.k===c.dataset.k){
+  [first,c].forEach(x=>{x.classList.add('done');x.setAttribute('aria-label',x.dataset.name+', matched')});
+  found++;first=null;say(CHEER[Math.floor(Math.random()*CHEER.length)]);
+  if(found===n)setTimeout(win,600);
+ }else{
+  lock=true;const a=first;first=null;say(TRY[Math.floor(Math.random()*TRY.length)]);
+  setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove('up');x.classList.add('nope');x.setAttribute('aria-label','Card, face down')});
+   setTimeout(()=>{a.classList.remove('nope');c.classList.remove('nope')},400);lock=false},900);
+ }
+}
+function win(){
+ $('winp').textContent='You found all '+n+' pairs in '+tries+' tries. What a memory!';
+ $('win').classList.add('show');$('again').focus();
+ const cols=['#f2545b','#ff9f43','#ffd23f','#7bd389','#5ec8e5','#9b6bdf','#f6b6e8'];
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<40;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%cols.length];p.style.animationDuration=(2+Math.random()*2)+'s';p.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),5000)}
+}
+$('again').onclick=()=>{$('win').classList.remove('show');deal()};
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('.lv button').forEach(x=>x.setAttribute('aria-pressed',x===b));deal()});
+deal();
+</script>
+</body>
+</html>
