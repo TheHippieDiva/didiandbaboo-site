@@ -80,6 +80,9 @@ h2{font-size:clamp(26px,4vw,36px);color:var(--plum);margin-bottom:6px}
 .plate .eyes i:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);top:8px;left:9px;transition:transform .15s;transform:translate(var(--x,0px),var(--y,0px))}
 .plate small{font-size:14px;font-weight:600;opacity:.85;margin-top:6px}
 .p1{background:var(--cherry);color:#fff}.p2{background:var(--sun)}.p3{background:var(--sky)}
+.video{max-width:820px;margin:22px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;box-shadow:0 7px 0 #0002;background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+a.plate{text-decoration:none;color:inherit}
 .watch{display:inline-block;margin-top:24px;background:var(--cherry);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 5px 0 #0002}
 
 /* family */
@@ -184,10 +187,11 @@ h1,h2,.card b,.story .big,.grown b{color:#f6b6e8}
 <section id="songs"><div class="wrap" style="text-align:center">
  <h2>Pick a song</h2>
  <p class="sub">Written by a grandbaby. Made with Didi and Baboo.</p>
+ <div class="video" id="super-halloween"><iframe src="https://www.youtube-nocookie.com/embed/Xuye6bLhIpg?rel=0" title="Super Halloween, a song by The Princess" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
  <div class="plates">
-  <div class="plate p1"><div class="eyes"><i></i><i></i></div>Pom Pom Tom Tom<small>by The Princess · soon</small></div>
-  <div class="plate p2"><div class="eyes"><i></i><i></i></div>Trouble in Craft Time<small>coming soon</small></div>
-  <div class="plate p3"><div class="eyes"><i></i><i></i></div>Your song next?<small>ask Uncle Momo</small></div>
+  <a class="plate p1" href="#super-halloween"><div class="eyes"><i></i><i></i></div>Super Halloween<small>by The Princess · watch now!</small></a>
+  <div class="plate p2"><div class="eyes"><i></i><i></i></div>Boom Boom Splash Splash<small>by The Princess · soon</small></div>
+  <div class="plate p3"><div class="eyes"><i></i><i></i></div>A Whole Puppy Pile<small>by The Princess · soon</small></div>
  </div>
  <a class="watch" href="https://www.youtube.com/@DidiandBaboo" target="_blank" rel="noopener">▶ Watch on YouTube</a>
 </div></section>
