@@ -439,9 +439,21 @@ void main(){vec2 u=uv;
    if(key in dogs){kick(card,'boing');arf(dogs[key]===1)}
    else if(people.includes(key)){kick(card,'wave');chime()}
    else kick(card,'boing')})});
- document.querySelectorAll('.plate').forEach((pl,n)=>pl.addEventListener('click',()=>{if(!again(pl,350))return;kick(pl,'wiggle');jingle(n)}));
+ document.querySelectorAll('.plate').forEach((pl,n)=>pl.addEventListener('click',()=>{if(!again(pl,350))return;kick(pl,'wiggle');if(!pl.matches('a.plate[href^="#"]'))jingle(n)}));
 })();
 </script>
-<script>document.querySelectorAll(".vplay").forEach(b=>b.addEventListener("click",()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?rel=0&autoplay=1&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)}))</script>
+<script>
+/* ---------- video cards: our cover + play button; YouTube loads only on tap. One song at a time.
+   A tap on a song's paper plate plays that song too (Dawn, 3 Dec: little ones tap tap tap). ---------- */
+(()=>{const covers=new Map();
+ function stopOthers(keep){covers.forEach((btn,box)=>{if(box!==keep&&!box.contains(btn)){box.innerHTML='';box.appendChild(btn)}})}
+ function play(box){const b=covers.get(box);if(!b||!box.contains(b))return;stopOthers(box);
+  const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?rel=0&autoplay=1&playsinline=1";
+  f.title=b.getAttribute("aria-label");f.allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)}
+ document.querySelectorAll(".video").forEach(box=>{const b=box.querySelector(".vplay");if(!b)return;covers.set(box,b);b.addEventListener("click",()=>play(box))});
+ document.querySelectorAll('a.plate[href^="#"]').forEach(pl=>pl.addEventListener("click",e=>{const box=document.querySelector(pl.getAttribute("href"));
+  if(!box||!covers.has(box))return;e.preventDefault();play(box);box.scrollIntoView({behavior:"smooth",block:"center"})}));
+})();
+</script>
 </body>
 </html>
