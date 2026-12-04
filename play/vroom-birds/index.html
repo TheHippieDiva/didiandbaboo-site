@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vroom Birds</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vroom.css">
+<script>
+// The snowy road all December, the sunny road the rest of the year. ?road=snowy or ?road=sunny picks one.
+(function () {
+  var road = new URLSearchParams(location.search).get("road");
+  var snowy = road ? road === "snowy" : new Date().getMonth() === 11;
+  window.VROOM_CONFIG = snowy ? "gbstudio-christmas.json" : "gbstudio.json";
+  document.documentElement.className = snowy ? "snowy" : "sunny";
+})();
+</script>
+</head>
+<body>
+<div class="stripe"></div>
+<nav><a class="logo" href="../"><span class="full">DIDI &amp; BABOO'S </span><em>BEAT BOX</em></a><a class="back" href="../">← Back to Momo</a></nav>
+
+<main>
+ <h1>Vroom <em>Birds</em></h1>
+ <div class="play">
+  <div class="screen" id="screen"><canvas id="mainCanvas" width="160" height="144" role="img" aria-label="A little red car drives down a road past birds on a wire">No Canvas Support</canvas></div>
+  <div class="pads">
+   <button class="pad go" id="go" type="button"><span aria-hidden="true">🚗</span>Go</button>
+   <button class="pad honk" id="honk" type="button"><span aria-hidden="true">📯</span>Honk</button>
+  </div>
+ </div>
+ <div class="grown"><b>For grown-ups:</b> a first driving game for the littlest ones. Every press makes the car go, and Honk
+  makes the birds on the wire hop. There's no steering, no crashing and no losing: drive to the checkered flag, hear a
+  little tune, and the road starts over. Tapping the game screen drives too. On a computer any key drives and H honks,
+  and a game controller works as well. Sound starts with the first tap.
+  <span class="roads">The road is snowy in December. Pick one: <a href="?road=sunny" class="sunny-link">☀️ sunny road</a>
+  <a href="?road=snowy" class="snowy-link">❄️ snowy road</a></span></div>
+</main>
+<footer>Made by Didi &amp; Baboo. No sign-ups, nothing collected.</footer>
+
+<!-- GB Studio's player expects its on-screen controller. This page hides it and uses the big buttons above. -->
+<div id="controller"><div id="controller_dpad"></div><div id="controller_select"></div><div id="controller_start"></div><div id="controller_b"></div><div id="controller_a"></div></div>
+<script src="js/binjgb.js"></script>
+<script src="js/script.js"></script>
+<script src="vroom.js"></script>
+</body>
+</html>
