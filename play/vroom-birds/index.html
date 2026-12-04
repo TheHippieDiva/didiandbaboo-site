@@ -13,8 +13,9 @@
 (function () {
   var road = new URLSearchParams(location.search).get("road");
   var snowy = road ? road === "snowy" : new Date().getMonth() === 11;
+  window.VROOM_ROAD = snowy ? "snowy" : "sunny";
   window.VROOM_CONFIG = snowy ? "gbstudio-christmas.json" : "gbstudio.json";
-  document.documentElement.className = snowy ? "snowy" : "sunny";
+  document.documentElement.className = window.VROOM_ROAD;
 })();
 </script>
 </head>
@@ -25,7 +26,12 @@
 <main>
  <h1>Vroom <em>Birds</em></h1>
  <div class="play">
-  <div class="screen" id="screen"><canvas id="mainCanvas" width="160" height="144" role="img" aria-label="A little red car drives down a road past birds on a wire">No Canvas Support</canvas></div>
+  <div class="screen" id="screen"><div class="glass">
+   <canvas id="mainCanvas" width="160" height="144" role="img" aria-label="A little red car drives down a road past birds on a wire">No Canvas Support</canvas>
+   <!-- A still of the road, until the game has loaded and drawn it (a Game Boy starts on a blank white screen). -->
+   <img class="poster" id="poster" alt="" width="160" height="144">
+   <script>document.getElementById("poster").src = "poster-" + window.VROOM_ROAD + ".png";</script>
+  </div></div>
   <div class="pads">
    <button class="pad go" id="go" type="button"><span aria-hidden="true">🚗</span>Go</button>
    <button class="pad honk" id="honk" type="button"><span aria-hidden="true">📯</span>Honk</button>

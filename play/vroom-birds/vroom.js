@@ -29,6 +29,15 @@
       el.addEventListener("contextmenu", (e) => e.preventDefault()); // a long press shouldn't open a menu
     });
   }
+  // The page shows a still of the road while the player loads, and the Game Boy then boots on a white screen
+  // for about a third of a second. Fade the still out once the game is past that and drawing the road itself.
+  // In a hidden tab the game doesn't run yet, so the still stays.
+  const poster = document.getElementById("poster");
+  (function waitForBoot() {
+    if (emulator && emulator.ticks > 0.75 * CPU_TICKS_PER_SECOND) poster.classList.add("gone");
+    else requestAnimationFrame(waitForBoot);
+  })();
+
   wire([document.getElementById("go"), document.getElementById("screen")], Emulator.prototype.setJoypA);
   wire([document.getElementById("honk")], Emulator.prototype.setJoypB);
 
